@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HP3 - Présentation par David</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --gold: #fbbf24;
+            --magic-blue: #60a5fa;
+            --bg-dark: #020617;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg-dark);
+            color: #f8fafc;
+            overflow-x: hidden;
+            transition: background-color 0.8s, filter 0.8s;
+        }
+
+        .font-magic { font-family: 'Cinzel', serif; }
+
+        .glass {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Time Turner (Retourneur de Temps) Effect */
+        body.time-travel {
+            filter: sepia(0.4) contrast(1.1);
+            background-color: #1a1405;
+        }
+
+        .secret-info {
+            display: none;
+            color: var(--gold);
+            font-weight: bold;
+            border-left: 2px solid var(--gold);
+            padding-left: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        body.time-travel .secret-info {
+            display: block;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Footprints on the Map */
+        .footprint {
+            position: absolute;
+            width: 14px;
+            height: 7px;
+            background: rgba(251, 191, 36, 0.4);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 50;
+            filter: blur(1px);
+        }
+
+        /* Frost Overlay */
+        #frost {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1000;
+            box-shadow: inset 0 0 150px 50px rgba(147, 197, 253, 0);
+            transition: all 2s;
+        }
+        .frozen #frost {
+            box-shadow: inset 0 0 200px 80px rgba(147, 197, 253, 0.4);
+            background: rgba(147, 197, 253, 0.05);
+        }
+
+        .hover-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .hover-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--gold);
+        }
+    </style>
+</head>
+<body class="selection:bg-yellow-500/30">
+
+    <div id="frost"></div>
+
+    <!-- Nav Bar -->
+    <nav class="fixed top-6 left-0 w-full z-[1100] flex justify-center px-4">
+        <div class="glass px-6 py-3 rounded-full flex items-center gap-6 border border-white/5 shadow-2xl">
+            <button onclick="useTimeTurner()" class="flex items-center gap-2 hover:text-yellow-400 transition-all group">
+                <i data-lucide="timer" class="w-5 h-5 group-hover:rotate-180 transition-transform duration-700"></i>
+                <span class="text-[10px] uppercase font-bold tracking-widest">Retourneur de Temps</span>
+            </button>
+            <div class="w-px h-4 bg-white/20"></div>
+            <button onclick="dementorAttack()" class="flex items-center gap-2 hover:text-blue-400 transition-all">
+                <i data-lucide="ghost" class="w-5 h-5"></i>
+                <span class="text-[10px] uppercase font-bold tracking-widest">Alerte Démentor</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="h-screen flex flex-col items-center justify-center text-center px-6 relative overflow-hidden">
+        <div class="absolute -z-10 w-full h-full opacity-10">
+            <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-yellow-500 rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-blue-500 rounded-full blur-[120px]"></div>
+        </div>
+
+        <p class="font-magic text-yellow-500 tracking-[0.4em] mb-4 uppercase text-sm">Une aventure magique</p>
+        <h1 class="font-magic text-5xl md:text-8xl font-black mb-6 leading-tight">
+            Le Prisonnier <br> <span class="text-yellow-500">d'Azkaban</span>
+        </h1>
+        <p class="text-xl md:text-2xl text-slate-400 font-light max-w-2xl">
+            Présentation du livre par <span class="text-white font-bold border-b-2 border-yellow-500">David</span>
+        </p>
+        
+        <div class="mt-12 flex gap-6">
+            <a href="#summary" class="bg-yellow-500 text-black px-10 py-4 rounded-xl font-bold hover:shadow-[0_0_30px_rgba(251,191,36,0.4)] transition-all">Lire le Résumé</a>
+            <button onclick="showInfo('Auteur', 'Le livre a été écrit par J.K. Rowling et publié en 1999. C\'est le livre préféré de beaucoup de fans !')" class="glass px-10 py-4 rounded-xl font-bold hover:bg-white/10 transition-all">Infos</button>
+        </div>
+    </header>
+
+    <!-- Summary Section -->
+    <section id="summary" class="py-24 px-6 max-w-6xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="font-magic text-4xl mb-4">L'Histoire</h2>
+            <div class="w-24 h-1 bg-yellow-500 mx-auto"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8">
+                <div class="glass p-8 rounded-3xl hover-card border-l-4 border-yellow-500">
+                    <h3 class="text-xl font-bold mb-3 flex items-center gap-3">
+                        <i data-lucide="unlock" class="text-yellow-500"></i> L'Évasion
+                    </h3>
+                    <p class="text-slate-400 leading-relaxed">
+                        Sirius Black s'est échappé d'Azkaban. Tout le monde pense qu'il veut tuer Harry Potter. Les Démentors gardent l'école de Poudlard.
+                    </p>
+                    <div class="secret-info">Secrets du Temps: Sirius est en fait le parrain de Harry !</div>
+                </div>
+
+                <div class="glass p-8 rounded-3xl hover-card border-l-4 border-blue-500">
+                    <h3 class="text-xl font-bold mb-3 flex items-center gap-3">
+                        <i data-lucide="shield-check" class="text-blue-500"></i> Le Patronus
+                    </h3>
+                    <p class="text-slate-400 leading-relaxed">
+                        Harry apprend un sort très difficile : "Expecto Patronum". C'est la seule façon de chasser les Démentors et de protéger ses amis.
+                    </p>
+                    <div class="secret-info">Secrets du Temps: Le Patronus de Harry est un cerf (un cerf), comme son père.</div>
+                </div>
+
+                <div class="glass p-8 rounded-3xl hover-card border-l-4 border-purple-500">
+                    <h3 class="text-xl font-bold mb-3 flex items-center gap-3">
+                        <i data-lucide="map" class="text-purple-500"></i> La Carte du Maraudeur
+                    </h3>
+                    <p class="text-slate-400 leading-relaxed">
+                        Fred et George donnent à Harry une carte magique. Elle montre où sont les gens dans le château.
+                    </p>
+                    <div class="secret-info">Secrets du Temps: Les créateurs sont Moony, Wormtail, Padfoot et Prongs.</div>
+                </div>
+            </div>
+
+            <div class="glass p-12 rounded-[3rem] text-center border-dashed border-2 border-white/10">
+                <i data-lucide="scroll" class="w-20 h-20 mx-auto text-yellow-700 mb-6"></i>
+                <h4 class="font-magic text-2xl mb-4 italic">"Je jure solennellement que mes intentions sont mauvaises."</h4>
+                <p class="text-slate-500 text-sm">Bouge ta souris pour voir les pas sur la carte...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Riddikulus Game -->
+    <section class="py-24 px-6 bg-slate-900/30">
+        <div class="max-w-3xl mx-auto glass p-12 rounded-[4rem] text-center relative overflow-hidden">
+            <h3 class="font-magic text-3xl mb-8">Le jeu du Épouvantard (Boggart)</h3>
+            <p class="text-slate-400 mb-10">L'Épouvantard prend la forme de ta peur. Utilise le sort pour rire !</p>
+            
+            <div id="boggart-box" class="mb-10 text-9xl transform transition-all duration-500">
+                🤡
+            </div>
+            <p id="boggart-status" class="text-green-400 font-bold uppercase tracking-widest mb-8">C'est drôle !</p>
+            
+            <button onclick="playRiddikulus()" class="bg-white text-black px-12 py-4 rounded-2xl font-black hover:bg-yellow-500 transition-all active:scale-95">RIDDIKULUS !</button>
+        </div>
+    </section>
+
+    <!-- Character Section -->
+    <section class="py-24 px-6">
+        <h2 class="text-center font-magic text-4xl mb-16">Personnages Principaux</h2>
+        <div class="max-w-6xl mx-auto flex flex-wrap justify-center gap-8">
+            <div class="w-64 glass p-8 rounded-3xl text-center hover-card">
+                <div class="w-16 h-16 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-6 text-blue-400">
+                    <i data-lucide="dog"></i>
+                </div>
+                <h4 class="font-bold text-xl mb-2">Sirius Black</h4>
+                <p class="text-sm text-slate-500">Un prisonnier innocent qui peut se transformer en chien noir.</p>
+            </div>
+            <div class="w-64 glass p-8 rounded-3xl text-center hover-card">
+                <div class="w-16 h-16 bg-yellow-500/20 rounded-full flex items-center justify-center mx-auto mb-6 text-yellow-500">
+                    <i data-lucide="moon"></i>
+                </div>
+                <h4 class="font-bold text-xl mb-2">Remus Lupin</h4>
+                <p class="text-sm text-slate-500">Le nouveau professeur de Défense. C'est un loup-garou courageux.</p>
+            </div>
+            <div class="w-64 glass p-8 rounded-3xl text-center hover-card">
+                <div class="w-16 h-16 bg-red-500/20 rounded-full flex items-center justify-center mx-auto mb-6 text-red-500">
+                    <i data-lucide="rat"></i>
+                </div>
+                <h4 class="font-bold text-xl mb-2">Peter Pettigrew</h4>
+                <p class="text-sm text-slate-500">Le vrai méchant. Il s'est caché comme le rat de Ron, Croûtard.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz/Patronus -->
+    <section class="py-24 px-6">
+        <div class="max-w-2xl mx-auto text-center glass p-12 rounded-[3rem]">
+            <h3 class="font-magic text-3xl mb-6">Quel est ton Patronus ?</h3>
+            <div id="patronus-zone" class="h-48 flex flex-col items-center justify-center">
+                <button onclick="revealPatronus()" class="bg-blue-600 px-8 py-3 rounded-full font-bold hover:bg-blue-500 transition-all">Lancer le sort !</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- David's Verdict -->
+    <section class="py-24 px-6 max-w-4xl mx-auto">
+        <div class="glass p-12 rounded-[3rem] border-t-2 border-yellow-500">
+            <h3 class="font-magic text-3xl mb-6 text-center">L'Avis de David</h3>
+            <p class="text-xl text-slate-300 italic text-center leading-relaxed">
+                "Ce livre est mon préféré car il est très mystérieux. J'aime l'idée de voyager dans le temps pour sauver des vies. La fin est incroyable !"
+            </p>
+            <div class="flex justify-center mt-10 gap-2 text-yellow-500">
+                <i data-lucide="star" class="fill-current"></i>
+                <i data-lucide="star" class="fill-current"></i>
+                <i data-lucide="star" class="fill-current"></i>
+                <i data-lucide="star" class="fill-current"></i>
+                <i data-lucide="star" class="fill-current"></i>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 text-center text-slate-600">
+        <p class="font-magic text-xs tracking-widest uppercase mb-2">Méfait accompli.</p>
+        <p>Présentation créée par David • Français Facile</p>
+    </footer>
+
+    <!-- Simple Modal -->
+    <div id="modal" class="fixed inset-0 z-[2000] bg-black/90 hidden flex items-center justify-center p-4">
+        <div class="glass p-8 rounded-3xl max-w-md w-full">
+            <h3 id="modal-title" class="font-magic text-2xl text-yellow-500 mb-4"></h3>
+            <p id="modal-text" class="text-slate-300 mb-8"></p>
+            <button onclick="closeModal()" class="w-full bg-white text-black py-3 rounded-xl font-bold">Fermer</button>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // Time Turner Logic
+        function useTimeTurner() {
+            document.body.classList.toggle('time-travel');
+            const isPast = document.body.classList.contains('time-travel');
+            
+            if(isPast) {
+                showModal("Retourneur de Temps", "Tu es maintenant dans le passé. Regarde les cartes de l'histoire pour voir des informations secrètes !");
+            }
+        }
+
+        // Dementor Logic
+        function dementorAttack() {
+            document.body.classList.add('frozen');
+            showModal("Attention !", "Les Démentors arrivent ! Il fait froid. Utilise ton Patronus en bas de la page pour les chasser.");
+            setTimeout(() => {
+                document.body.classList.remove('frozen');
+            }, 6000);
+        }
+
+        // Riddikulus Logic
+        const boggarts = [
+            { scary: "🐍", funny: "🤡", textS: "Un serpent !", textF: "C'est un clown !" },
+            { scary: "🕷️", funny: "🛼", textS: "Une araignée !", textF: "Elle a des rollers !" },
+            { scary: "👻", funny: "🍭", textS: "Un fantôme !", textF: "Il mange un bonbon !" }
+        ];
+        let bogIndex = 0;
+
+        function playRiddikulus() {
+            const box = document.getElementById('boggart-box');
+            const status = document.getElementById('boggart-status');
+            
+            box.style.transform = "scale(0.2) rotate(360deg)";
+            setTimeout(() => {
+                const b = boggarts[bogIndex];
+                box.innerText = b.funny;
+                status.innerText = b.textF;
+                status.style.color = "#4ade80";
+                box.style.transform = "scale(1.2) rotate(0deg)";
+                
+                setTimeout(() => {
+                    bogIndex = (bogIndex + 1) % boggarts.length;
+                    box.innerText = boggarts[bogIndex].scary;
+                    status.innerText = boggarts[bogIndex].textS;
+                    status.style.color = "#f87171";
+                }, 3000);
+            }, 300);
+        }
+
+        // Patronus Logic
+        const pList = ["Un Cerf 🦌", "Un Loutre 🦦", "Un Loup 🐺", "Un Chien 🐕", "Un Phénix 🦅"];
+        function revealPatronus() {
+            const zone = document.getElementById('patronus-zone');
+            const p = pList[Math.floor(Math.random() * pList.length)];
+            zone.innerHTML = `<p class='text-4xl animate-bounce mb-4'>✨</p><h4 class='text-3xl font-magic text-blue-300'>${p}</h4>`;
+        }
+
+        // Footprints Logic
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.95) {
+                const f = document.createElement('div');
+                f.className = 'footprint';
+                f.style.left = e.pageX + 'px';
+                f.style.top = e.pageY + 'px';
+                f.style.transform = `rotate(${Math.random() * 360}deg)`;
+                document.body.appendChild(f);
+                
+                setTimeout(() => f.style.opacity = '1', 50);
+                setTimeout(() => {
+                    f.style.opacity = '0';
+                    setTimeout(() => f.remove(), 1000);
+                }, 2000);
+            }
+        });
+
+        // Modal Helper
+        function showModal(title, text) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-text').innerText = text;
+            document.getElementById('modal').classList.remove('hidden');
+        }
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+        }
+
+        // Init Boggart
+        document.getElementById('boggart-box').innerText = boggarts[0].scary;
+        document.getElementById('boggart-status').innerText = boggarts[0].textS;
+        document.getElementById('boggart-status').style.color = "#f87171";
+    </script>
+</body>
+</html>
+
